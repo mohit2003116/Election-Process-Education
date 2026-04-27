@@ -1,0 +1,128 @@
+.timeline-container {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.timeline-progress {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  scrollbar-width: none; /* Firefox */
+}
+
+.timeline-progress::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  z-index: 1;
+  width: 100px;
+  flex-shrink: 0;
+  opacity: 0.5;
+  transition: var(--transition);
+}
+
+.progress-step.active {
+  opacity: 1;
+}
+
+.step-indicator {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  transition: var(--transition);
+  position: relative;
+  z-index: 2;
+}
+
+.progress-step.active .step-indicator {
+  background: var(--step-color);
+  border-color: var(--step-color);
+  color: #000;
+  box-shadow: 0 0 15px var(--step-color);
+}
+
+.step-label {
+  font-size: 0.8rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.step-line {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--surface-hover);
+  z-index: 0;
+}
+
+.progress-step.active .step-line {
+  background: var(--step-color);
+  box-shadow: 0 0 8px var(--step-color);
+}
+
+/* Hide line for last element implicitly by relative positioning or width */
+
+.timeline-content {
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+  min-height: 350px;
+  justify-content: center;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.content-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.content-text h3 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--white);
+}
+
+.content-text p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.timeline-nav {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.timeline-nav button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
