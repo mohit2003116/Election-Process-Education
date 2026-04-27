@@ -1,16 +1,19 @@
-# React + Vite
+# Understand the World's Largest Democracy - Indian Election Assistant App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is an interactive web application built with React, Vite, and Vanilla CSS that guides users through the Indian election process, timelines, and structures.
 
-Currently, two official plugins are available:
+## Features
+- **Interactive Timeline**: A step-by-step visual guide outlining the complete election process, from the Notification of Election to Counting & Results.
+- **Flashcard Carousel**: Flippable flashcards for bite-sized learning (e.g., ECI, VVPAT, Model Code of Conduct).
+- **Interactive Quiz**: A fully functioning quiz with dynamic scoring, immediate answer feedback, and a final summary screen.
+- **Interactive Chat Assistant**: A floating chatbot interface that answers common FAQs about the election process.
+- **Premium Aesthetics**: A sleek dark mode design with vibrant Indian tricolor accents, glassmorphic elements, and micro-animations.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Setup & Local Development
 
-## React Compiler
+1. Clone the repository
+2. Run `npm install`
+3. Run `npm run dev` to start the local development server
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Production Deployment
+This app contains a Dockerfile and is configured for deployment on Google Cloud Run.
