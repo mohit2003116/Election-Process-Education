@@ -54,9 +54,10 @@ const Timeline = () => {
     <div className="timeline-container">
       <div className="timeline-progress">
         {steps.map((step, index) => (
+
           <div 
             key={step.id} 
-            className={`progress-step ${activeStep >= step.id ? 'active' : ''}`}
+            className={`progress-step ${activeStep === step.id ? 'active' : ''} ${activeStep > step.id ? 'completed' : ''}`}
             onClick={() => setActiveStep(step.id)}
             style={{ '--step-color': step.color }}
           >
@@ -64,10 +65,10 @@ const Timeline = () => {
               {activeStep > step.id ? '✓' : step.id}
             </div>
             <span className="step-label">{step.title}</span>
-            {index < steps.length - 1 && <div className="step-line" />}
           </div>
         ))}
       </div>
+
 
       <div className="timeline-content glass-panel">
         <div className="content-icon" style={{ background: `rgba(255,255,255,0.1)`, color: steps[activeStep - 1].color }}>

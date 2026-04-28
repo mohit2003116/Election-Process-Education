@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { MessageSquare, X, Send, Bot, User } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { dbService } from '../services/dbService';
 import './ChatAssistant.css';
 
 const faqs = {
@@ -30,13 +32,14 @@ const getBotResponse = (input) => {
   return "I'm not entirely sure about that. Try asking me about 'how to register', 'voting age', 'what is evm', or 'documents required for voting'.";
 };
 
-const ChatAssistant = () => {
+const ChatAssistant = ({ addToast }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
     { text: "Namaste! I'm your Election Assistant. How can I help you understand the Indian election process today?", isBot: true }
   ]);
   const [input, setInput] = useState('');
   const messagesEndRef = useRef(null);
+  const { user } = useAuth();
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -48,9 +51,13 @@ const ChatAssistant = () => {
 
   const handleSend = (e) => {
     e.preventDefault();
-    if (!input.trim()) return;
+    if (!input.trim()) {
+      addToast('Please enter a question.', 'error');
+      return;
+    }
 
     const userMsg = input.trim();
+
     setMessages(prev => [...prev, { text: userMsg, isBot: false }]);
     setInput('');
 
@@ -58,8 +65,14 @@ const ChatAssistant = () => {
     setTimeout(() => {
       const botResponse = getBotResponse(userMsg);
       setMessages(prev => [...prev, { text: botResponse, isBot: true }]);
+      
+      // Save to database if user is logged in
+      if (user) {
+        dbService.saveChatMessage(user.id, userMsg, botResponse);
+      }
     }, 600);
   };
+
 
   return (
     <>
@@ -97,16 +110,28 @@ const ChatAssistant = () => {
         </div>
 
         <form className="chat-input-area" onSubmit={handleSend}>
-          <input 
-            type="text" 
-            placeholder="Ask a question..." 
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-          />
-          <button type="submit" disabled={!input.trim()}>
-            <Send size={18} />
-          </button>
+          <div className="input-container">
+            <label htmlFor="chat-input" className="input-label">Enter your question</label>
+            <div className="input-row">
+              <input 
+                id="chat-input"
+                type="text" 
+                placeholder="Type here..." 
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+              />
+              <div className="button-group">
+                <button type="button" className="clear-btn" onClick={() => setMessages([{ text: "Namaste! I'm your Election Assistant. How can I help you understand the Indian election process today?", isBot: true }])} title="Clear Chat">
+                  Clear
+                </button>
+                <button type="submit" className="submit-btn" disabled={!input.trim()}>
+                  Submit
+                </button>
+              </div>
+            </div>
+          </div>
         </form>
+
       </div>
     </>
   );
