@@ -1,85 +1,86 @@
 <div align="center">
   <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/vote.svg" alt="Vote Logo" width="80" height="80">
-  <h1>Understand the World's Largest Democracy</h1>
-  <p><strong>Your Interactive Guide to the Indian Election System</strong></p>
+  <h1>IndiaElects</h1>
+  <p><strong>Advanced Interactive Guide to the Indian Election System</strong></p>
+  
+  [![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge)](https://election-assistant-285554339358.us-central1.run.app)
+  [![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
+  [![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+  [![GCP](https://img.shields.io/badge/GCP-4285F4?style=for-the-badge&logo=google-cloud&logoColor=white)](https://cloud.google.com/run)
 </div>
 
 <br />
 
 ## 📖 About the Project
 
-This is an interactive, visually engaging web application designed to help users navigate and comprehend the complex, fascinating machinery of the Indian electoral process. Designed with modern UI/UX principles, the application serves as an "Election Assistant" that breaks down dense political processes into digestible, gamified, and easy-to-understand modules.
+**IndiaElects** is a premium, interactive web application designed to educate citizens about the complex machinery of the Indian electoral process. Built with a modern dark-themed UI, the platform transforms dense political information into an engaging, gamified experience.
 
-Whether you're a first-time voter learning how to register, or a citizen brushing up on the Model Code of Conduct, this platform provides an immersive educational experience.
+From understanding the **Notification of Election** to tracking **Counting & Results**, IndiaElects provides a comprehensive digital assistant for every Indian voter.
 
-## ✨ Features
+## ✨ Core Features
 
-- **Interactive Timeline**: A scrollable, step-by-step visual roadmap outlining the complete election process, from the Notification of Election down to Counting & Results.
-- **Flashcard Carousel**: Flippable interactive cards for bite-sized learning of essential concepts (e.g., ECI, VVPAT, NOTA).
-- **Interactive Quiz**: Gamified learning module with dynamic scoring, instant feedback, and a final performance summary.
-- **AI Chat Assistant**: A floating chatbot interface simulating an AI assistant that answers common FAQs regarding voting age, registration, and EVMs.
-- **Premium Aesthetics**: Built with Vanilla CSS utilizing a sleek dark mode, vibrant Indian tricolor accents, glassmorphic UI elements, and fluid micro-animations.
-
----
-
-## 🏛️ The Election Process Timeline
-
-Below is a visual representation of the core election timeline taught within the app:
-
-```mermaid
-graph TD
-    A([1. Notification of Election]) --> B([2. Filing of Nominations])
-    B --> C([3. Scrutiny & Withdrawal])
-    C --> D([4. Campaigning Phase])
-    D --> E([5. Polling Day])
-    E --> F([6. Counting & Results])
-
-    style A fill:#FF9933,stroke:#fff,stroke-width:2px,color:#000
-    style B fill:#FFB870,stroke:#fff,stroke-width:2px,color:#000
-    style C fill:#FFFFFF,stroke:#aaa,stroke-width:2px,color:#000
-    style D fill:#A2D9A2,stroke:#fff,stroke-width:2px,color:#000
-    style E fill:#138808,stroke:#fff,stroke-width:2px,color:#fff
-    style F fill:#000080,stroke:#fff,stroke-width:2px,color:#fff
-```
+-   **🔐 Robust Authentication**: Secure Login/Signup system using local persistence, enabling personalized experiences.
+-   **💬 AI Chat Assistant**: Intelligent floating chatbot that answers election FAQs and stores interaction history.
+-   **📜 Interaction History**: A dedicated dashboard for logged-in users to review their past AI consultations.
+-   **🕹️ Interactive Timeline**: A clean, minimalist visual roadmap of the election process with step-by-step navigation.
+-   **🃏 Educational Flashcards**: High-performance interactive cards for learning essential electoral concepts (ECI, VVPAT, NOTA).
+-   **🏆 Gamified Quiz**: Test your knowledge with a real-time scoring system and performance summary.
+-   **🧪 Diagnostic Dashboard**: Built-in testing suite to validate application health and service reliability.
+-   **🎨 Premium Dark UI**: A sophisticated dark theme using CSS variables, glassmorphism, and fluid micro-animations.
 
 ---
 
-## 🏗️ Application Architecture
+## 🏛️ Application Architecture
 
-The project is built as a React Single Page Application (SPA) driven by Vite. It uses conditional rendering to seamlessly swap views while maintaining a persistent Chat Assistant and Header.
+The application follows a modular architecture with centralized state management and dedicated service layers for data persistence.
 
 ```mermaid
 graph TD
-    App[App.jsx <br/> State: activeTab] --> Header[Header.jsx <br/> Navigation]
-    App --> MainContent((Main Render View))
-    App --> Chat[ChatAssistant.jsx <br/> Floating Chatbot]
+    subgraph UI_Layer [User Interface]
+        App[App.jsx] --> Header[Header.jsx]
+        App --> Views{Main Views}
+        Views --> Home[HeroSection.jsx]
+        Views --> Timeline[Timeline.jsx]
+        Views --> Quiz[Quiz.jsx]
+        Views --> History[History.jsx]
+        Views --> Tests[TestSystem.jsx]
+        App --> Chat[ChatAssistant.jsx]
+    end
 
-    MainContent -. activeTab === 'home' .-> Hero[HeroSection.jsx]
-    MainContent -. activeTab === 'process' .-> Timeline[Timeline.jsx]
-    MainContent -. activeTab === 'learn' .-> Flashcards[FlashcardCarousel.jsx]
-    MainContent -. activeTab === 'quiz' .-> Quiz[Quiz.jsx]
+    subgraph Context_Layer [State Management]
+        AuthCtx[AuthContext.jsx]
+        ToastCtx[Toast.jsx]
+    end
+
+    subgraph Service_Layer [Persistence & Logic]
+        AuthSvc[authService.js]
+        DBSvc[dbService.js]
+        AuthSvc --> LS[(LocalStorage)]
+        DBSvc --> LS
+    end
+
+    UI_Layer --> Context_Layer
+    Context_Layer --> Service_Layer
 ```
 
 ---
 
 ## 🛠️ Technology Stack
 
-- **Core**: React.js 19
-- **Build Tool**: Vite
-- **Styling**: Vanilla CSS (Glassmorphism, CSS Variables, Animations)
-- **Icons**: Lucide React
-- **Deployment**: Google Cloud Run (Containerized with Docker)
+-   **Frontend**: React 19 + Vite
+-   **Icons**: Lucide React
+-   **Styling**: Pure CSS3 (Custom Design System, Variable-based Theming)
+-   **Persistence**: Browser LocalStorage (Simulated Database)
+-   **Deployment**: Google Cloud Run (Containerized with Docker & Nginx)
 
 ---
 
 ## 🚀 Local Development
 
-Follow these steps to run the application on your local machine:
-
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/mohit2003116/Understand-the-World-s-Largest-Democracy.git
-   cd Understand-the-World-s-Largest-Democracy
+   git clone https://github.com/mohit2003116/Election-Process-Education.git
+   cd Election-Process-Education
    ```
 
 2. **Install dependencies**
@@ -87,26 +88,27 @@ Follow these steps to run the application on your local machine:
    npm install
    ```
 
-3. **Start the development server**
+3. **Start development**
    ```bash
    npm run dev
    ```
-   *The app will be available at `http://localhost:5173`*
 
 ---
 
-## ☁️ Production Deployment (Google Cloud Run)
+## ☁️ Deployment
 
-This project includes a `Dockerfile` and `nginx.conf` optimized for high-performance static serving via Nginx. 
+The project is optimized for **Google Cloud Run**. It uses a multi-stage `Dockerfile` to build the React app and serve it via a secured Nginx instance.
 
-To deploy to Google Cloud Run:
 ```bash
-# 1. Authenticate with Google Cloud
-gcloud auth login
+# Set Project
+gcloud config set project stone-album-480716-m7
 
-# 2. Set your Google Cloud Project
-gcloud config set project YOUR_PROJECT_ID
-
-# 3. Deploy the application using Cloud Run source deploy
-gcloud run deploy election-assistant --source . --port 8080 --allow-unauthenticated
+# Deploy
+gcloud run deploy election-assistant --source . --region us-central1 --allow-unauthenticated
 ```
+
+---
+
+<div align="center">
+  <p>Created with ❤️ for the Indian Democracy</p>
+</div>
